@@ -56,9 +56,9 @@ services:
       - "logging=true"
 
   vks:
-    image: lblod/vks-design-service:0.5.2
+    image: lblod/vks-design-service:1.0.0
     environment:
-      MOW_ENDPOINT: 'https://roadsigns.lblod.info/sparql'
+      MOW_BASE_URL: 'https://roadsigns.lblod.info'
       ALLOW_MU_AUTH_SUDO: true
       AUTH_CHECK_TYPE: agent
     restart: always     
