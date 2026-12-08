@@ -1,5 +1,11 @@
 # app-vks-ldes
 
+## 1.1.0
+
+### Minor Changes
+
+- [`7a90338`](https://github.com/lblod/app-vks-ldes/commit/7a903389392d1d80b7aa96f093d9b007148d0419) Thanks [@abeforgit](https://github.com/abeforgit)! - Bump vks to 1.0.0
+
 ## 1.0.4
 
 ### Patch Changes
