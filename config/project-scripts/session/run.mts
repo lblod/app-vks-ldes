@@ -1,4 +1,4 @@
-#!/usr/bin/env -S node --experimental-strip-types
+#!/usr/bin/env node
 /**
  * Seed, list or clean a fake `mu-identifier` session in the local
  * triplestore, so the vks-design-service can be called with a
