@@ -1,0 +1,21 @@
+{
+  "version": "0.3",
+  "scripts": [
+    {
+      "documentation": {
+        "command": "session",
+        "description": "Seed, list or clean a fake mu-identifier session in the local triplestore, so the vks-design-service can be called with a mu-session-id header instead of going through the vendor login flow. Requires the local AUTH_CHECK_TYPE=session_group override on the vks service.",
+        "arguments": ["--name <substring>", "--unit <uri>", "--role <role>", "--session <uri>", "--endpoint <url>", "--list", "--clean"]
+      },
+      "environment": {
+        "image": "node:26-alpine",
+        "interactive": false,
+        "join_networks": true,
+        "script": "session/run.mts"
+      },
+      "mounts": {
+        "app": "/data/app/"
+      }
+    }
+  ]
+}
