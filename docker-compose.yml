@@ -56,7 +56,7 @@ services:
       - "logging=true"
 
   vks:
-    image: lblod/vks-design-service:1.0.0
+    image: lblod/vks-design-service:1.1.0
     environment:
       MOW_BASE_URL: 'https://roadsigns.lblod.info'
       ALLOW_MU_AUTH_SUDO: true
