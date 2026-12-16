@@ -1,5 +1,13 @@
 # app-vks-ldes
 
+## 1.2.0
+
+### Minor Changes
+
+- [#6](https://github.com/lblod/app-vks-ldes/pull/6) [`5f1c327`](https://github.com/lblod/app-vks-ldes/commit/5f1c32736397329b6368a4a9eb2fdddc184eaafc) Thanks [@abeforgit](https://github.com/abeforgit)! - Add a `session` project script to seed, list and clean fake sessions for client development, and document the `session_group` override it needs.
+
+- [`f2fdc96`](https://github.com/lblod/app-vks-ldes/commit/f2fdc96f85f2a8785c43b3eef39f7d8ed5cc4fdd) Thanks [@abeforgit](https://github.com/abeforgit)! - Bump vks-design-service to 1.1.0
+
 ## 1.1.0
 
 ### Minor Changes
