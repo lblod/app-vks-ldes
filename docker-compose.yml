@@ -106,6 +106,12 @@ services:
       - "logging=true"
     logging: *default-logging
 
+  project-scripts:
+    image: semtech/simple-script-store:1.0.0
+    volumes:
+      - ./config/project-scripts/:/app/scripts/
+    restart: "no"
+
   triplestore:
     image: redpencil/virtuoso:1.4.0
     restart: always

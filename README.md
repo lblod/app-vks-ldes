@@ -53,6 +53,28 @@ The following JSON can be used to log in:
 Further users can be created by copying and customising the migration used to create this user.
 Keys must be hashed using the Argon2id algorithm.
 
+### Calling the API without the login flow
+
+For client development, `mu-identifier` and the vendor login flow can be bypassed by seeding a session directly in the triplestore. This requires switching the `vks` service to the `session_group` auth check, which reads sessions from the triplestore instead of the vendor agent:
+
+```yaml
+# docker-compose.override.yml (gitignored)
+services:
+  vks:
+    environment:
+      AUTH_CHECK_TYPE: session_group
+```
+
+Recreate the service (`docker compose up -d vks`) and pass the seeded session id as a `mu-session-id` header instead of the login cookie:
+
+```
+mu script project-scripts session --name Gent
+mu script project-scripts session --list
+mu script project-scripts session --clean
+```
+
+The script writes straight to `triplestore:8890`, so it only works on a local stack. The default `agent` setup and production are unaffected.
+
 ### LDES infinite loop
 
 The dev migration will fix the loop in the LDES feed, but only when the faulty page(s) have been reached.
