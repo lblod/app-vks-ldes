@@ -42,7 +42,7 @@ services:
       - ./data/ldes-consumer:/data
       - ./config/ldes-consumer:/config
     environment:
-      LDES_ENDPOINT_VIEW: https://services.apps-tei.mow.vlaanderen.be/ldes-server/geplande-opstellingen-v1/by-page?pageNumber=93
+      LDES_ENDPOINT_VIEW: https://services.apps-tei.mow.vlaanderen.be/ldes-server/geplande-opstellingen-v1/by-page
       RUN_ONCE: false
       PERSIST_STATE: true
 
