@@ -36,7 +36,7 @@ services:
     logging: *default-logging
   
   ldes-consumer:
-    image: redpencil/ldes-consumer:feature-support-batch-processing-members
+    image: redpencil/ldes-consumer:1.0.0-beta.0
     restart: always
     volumes:
       - ./data/ldes-consumer:/data
@@ -47,6 +47,8 @@ services:
       PERSIST_STATE: true
 
       JWT_USE_JWT_AUTH: true
+      JWT_CLIENT_ID: "<you-should-have-this>"
+      JWT_KEY_PATH: "<you-should-have-this>"
       JWT_KEY_ALGORITHM: "RS256"
       JWT_TOKEN_URL: "https://authenticatie.vlaanderen.be/op/v1/token"
       JWT_TOKEN_REQUEST_AUDIENCE: "https://authenticatie.vlaanderen.be/op"
@@ -60,7 +62,7 @@ services:
       USE_SUDO_QUERIES: true
       ALLOW_MU_AUTH_SUDO: true
       LOG_SPARQL_ALL: false
-      LOG_LEVEL: "info"
+      LOG_LEVEL: "debug"
 
       INGEST_MODE: "MATERIALIZE"
       REPLACE_VERSIONS: true
