@@ -34,23 +34,46 @@ services:
     labels:
       - "logging=true"
     logging: *default-logging
-
-  ldes-client:
-    build: https://github.com/lblod/ldes-client.git#feat/fancy-error-handling
+  
+  ldes-consumer:
+    image: redpencil/ldes-consumer:1.0.0-beta.0
     restart: always
     volumes:
-      - ./config/ldes-client:/config
+      - ./data/ldes-consumer:/data
+      - ./config/ldes-consumer:/config
     environment:
-      RUN_AT_STARTUP: true
-      DELAY: 1000
-      CRON_PATTERN: "*/1 * * * *"
-      CRON_RETRIES: 5
-      DIRECT_DATABASE_CONNECTION: "http://triplestore:8890/sparql"
-      GRAPH_STORE_URL: "http://triplestore:8890/sparql-graph-crud"
-      RANDOMIZE_GRAPHS: "true"
-      BATCH_SIZE: 100
-      AWV_BASE: "https://services.apps-tei.mow.vlaanderen.be/ldes-server/geplande-opstellingen-v1"
-      AWV_FIRST_PAGE: "https://services.apps-tei.mow.vlaanderen.be/ldes-server/geplande-opstellingen-v1/by-page"
+      LDES_ENDPOINT_VIEW: https://services.apps-tei.mow.vlaanderen.be/ldes-server/geplande-opstellingen-v1/by-page
+      RUN_ONCE: false
+      PERSIST_STATE: true
+
+      JWT_USE_JWT_AUTH: true
+      JWT_CLIENT_ID: "<you-should-have-this>"
+      JWT_KEY_PATH: "<you-should-have-this>"
+      JWT_KEY_ALGORITHM: "RS256"
+      JWT_TOKEN_URL: "https://authenticatie.vlaanderen.be/op/v1/token"
+      JWT_TOKEN_REQUEST_AUDIENCE: "https://authenticatie.vlaanderen.be/op"
+      JWT_TOKEN_REQUEST_EXPIRY: "10minutes"
+      JWT_TOKEN_SCOPE: "awv_toep_services"
+      JWT_CLIENT_ASSERTION_TYPE:
+        "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"
+
+      MU_SPARQL_ENDPOINT: http://database:8890/sparql
+      MU_APPLICATION_GRAPH: http://mu.semte.ch/graphs/awv/ldes
+      USE_SUDO_QUERIES: true
+      ALLOW_MU_AUTH_SUDO: true
+      LOG_SPARQL_ALL: false
+      LOG_LEVEL: "debug"
+
+      INGEST_MODE: "MATERIALIZE"
+      REPLACE_VERSIONS: true
+      ORDERING_STRATEGY: "ascending"
+      EMIT_LAST_VERSION_ONLY: false
+
+      LDES_REQUESTS_PER_MINUTE: 40
+      SPARQL_BATCH_SIZE: 500
+      SPARQL_QUERY_DELAY_MS: 200
+      MEMBER_BATCH_SIZE: 1000
+      MEMBER_BATCH_DELAY_MS: 1000
     logging: *default-logging
     labels:
       - "logging=true"
