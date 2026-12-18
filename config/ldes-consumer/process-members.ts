@@ -17,7 +17,7 @@ export async function processMembers(
   for (const member of members) {
     const muUuid = createHash("sha256").update(member.id.value).digest("hex");
     member.quads.push(quad(member.id, namedNode('http://mu.semte.ch/vocabularies/core/uuid'), literal(muUuid)))
-    const baseResourceUri = member.id;
+    const baseResourceUri = member.id.value;
     // Delete before set so the map preserves the order of last occurrences.
     lastVersionPerResource.delete(baseResourceUri);
     lastVersionPerResource.set(baseResourceUri, member);
